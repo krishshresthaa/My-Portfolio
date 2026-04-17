@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #FF6B2C;
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Syne", sans-serif;
+  
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+}
+
+:root {
+  /* LIGHT THEME Defaults */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f5;
+  --bg-card: #e4e4e7;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-tertiary: #a1a1aa;
+  --border-primary: rgba(0, 0, 0, 0.1);
+  --border-secondary: rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="dark"] {
+  /* DARK THEME */
+  --bg-primary: #000000;
+  --bg-secondary: #050505;
+  --bg-card: #0f0f0f;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --text-tertiary: #555555;
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-secondary: rgba(255, 255, 255, 0.2);
+}
+
+body {
+  @apply bg-bg-primary text-text-primary font-sans overflow-x-hidden transition-colors duration-500;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading text-text-primary transition-colors duration-500;
+}
+
+::selection {
+  background-color: #FF6B2C;
+  color: white;
+}
+
+body, a, button {
+  cursor: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-secondary);
+}
+.text-outline-strong {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--border-secondary);
+}
+
+@keyframes float1 { 
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes float2 { 
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(2deg); }
+  50% { transform: translateY(-8px) translateX(6px) rotate(-4deg); }
+}
+
+@keyframes float3 { 
+  0%, 100% { transform: translateY(0px) rotate(4deg); }
+  50% { transform: translateY(-10px) rotate(-2deg); }
+}
+
+@keyframes float4 { 
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(-1deg); }
+  50% { transform: translateY(-15px) translateX(-5px) rotate(5deg); }
+}
+
+.animate-float-1 { animation: float1 4s ease-in-out infinite; }
+.animate-float-2 { animation: float2 5s ease-in-out infinite; }
+.animate-float-3 { animation: float3 4.5s ease-in-out infinite; }
+.animate-float-4 { animation: float4 5.5s ease-in-out infinite; }
